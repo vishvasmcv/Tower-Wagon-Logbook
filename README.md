@@ -1,19 +1,22 @@
-# Tower Wagon Logbook — Android Studio source project
+<div align="center">
+<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
+</div>
 
-A native Kotlin + Jetpack Compose starter implementation for an offline railway tower-wagon logbook.
+# Run and deploy your AI Studio app
 
-## Build
-1. Install Android Studio (Meerkat or newer) with Android SDK 35.
-2. Open this folder (`TowerWagonLogbook`) in Android Studio.
-3. Allow Gradle sync and install the requested SDK/build tools.
-4. Run on an Android device, or use **Build > Build APK(s)**.
+This contains everything you need to run your app locally.
 
-Package: `in.railway.towerwagon.logbook`  
-Minimum Android: 8.0 (API 26)  
-Database: `tower_wagon_logbook.db` (Room)  
-Preferences: `tower_wagon_prefs` (DataStore)
+View your app in AI Studio: https://ai.studio/apps/70ed8166-4741-4340-82d5-5db0f0e4e7db
 
-## Important implementation status
-This is an initial source-project build, not a finished/verified release APK. It includes the Compose duty-entry interface, Hindi/English UI toggle, Room entities/DAO for the three requested tables, DataStore preferences, station management, movement entries, duty calculations and duty-history storage. The following requested release features still need implementation and device testing: complete SAF folder sync and JSON backup/restore, CSV generation/export and saved-file management, full draft persistence/restoration, edit/delete station gestures, sample-history insertion, complete localized dialogs/CSV labels, 24-hour TimePicker dialogs, adaptive launcher assets, bundled fonts, and automated tests. Do not use this as an official railway record system until those features and calculations have been validated.
+## Run Locally
 
-No login, internet permission, cloud service, or analytics SDK is included.
+**Prerequisites:**  [Android Studio](https://developer.android.com/studio)
+
+
+1. Open Android Studio
+2. Select **Open** and choose the directory containing this project
+3. Allow Android Studio to fix any incompatibilities as it imports the project.
+4. Create a file named `.env` in the project directory and set `GEMINI_API_KEY` in that file to your Gemini API key (see `.env.example` for an example)
+5. Remove this line from the app's `build.gradle.kts` file: `signingConfig = signingConfigs.getByName("debugConfig")`
+6. Run the app on an emulator or physical device
+7. If you have already published your app in AI Studio, please [request upload key reset](https://support.google.com/googleplay/android-developer/answer/9842756#zippy=%2Crequest-an-upload-key-reset) in Google Play Console.
